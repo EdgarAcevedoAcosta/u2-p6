@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>StudyVault</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header>
+    <h1>StudyVault</h1>
+    <p>Tu boveda de notas y documentos de estudio</p>
+    <a class="btn" href="/notes/new">Nueva nota</a>
+</header>
+
+<main>
+    <section>
+        <h2>Buscar</h2>
+        <!-- La busqueda consulta /api/notes desde el navegador y filtra por titulo. -->
+        <input id="q" type="text" placeholder="Filtrar por titulo...">
+        <ul id="results"></ul>
+    </section>
+
+    <section>
+        <h2>Mis notas</h2>
+        <table>
+            <thead><tr><th>Titulo</th><th>Autor</th><th>Creada</th></tr></thead>
+            <tbody>
+            <tr th:each="n : ${notes}">
+                <td><a th:href="@{/notes/{id}(id=${n.id})}" th:text="${n.title}">titulo</a></td>
+                <td th:text="${n.ownerName}">autor</td>
+                <td th:text="${#temporals.format(n.createdAt, 'dd/MM/yyyy HH:mm')}">fecha</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<script>
+    const q = document.getElementById('q');
+    const results = document.getElementById('results');
+    q.addEventListener('input', async () => {
+        const res = await fetch('/api/notes');
+        const notes = await res.json();
+        results.innerHTML = '';
+        notes.filter(n => n.title.toLowerCase().includes(q.value.toLowerCase()))
+             .forEach(n => {
+                 const li = document.createElement('li');
+                 li.textContent = n.title;   // la vista solo muestra el titulo...
+                 results.appendChild(li);
+             });
+    });
+</script>
+</body>
+</html>

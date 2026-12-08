@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nota · StudyVault</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header>
+    <h1>StudyVault</h1>
+    <a href="/">Volver</a>
+</header>
+<main>
+    <article>
+        <h2 th:text="${note.title}">titulo</h2>
+        <p class="meta">
+            <span th:text="${note.ownerName}">autor</span> ·
+            <span th:text="${note.ownerPhone}">telefono</span> ·
+            <span th:text="${#temporals.format(note.createdAt, 'dd/MM/yyyy HH:mm')}">fecha</span>
+        </p>
+        <div class="body" th:text="${note.body}">contenido</div>
+    </article>
+</main>
+</body>
+</html>
